@@ -1,0 +1,39 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
+body {
+  margin: 0; background: var(--canvas); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.05; }
+h1 { font-size: var(--h1); font-weight: 900; letter-spacing: -0.025em; }
+h2 { font-size: var(--h2); font-weight: 900; letter-spacing: -0.02em; color: var(--blue-700); }
+h3 { font-size: var(--h3); font-weight: 800; line-height: 1.2; color: var(--blue-700); }
+p { margin: 0; }
+a { color: var(--blue); text-underline-offset: 4px; }
+a:hover { color: var(--blue-700); }
+button { font: inherit; }
+::selection { background: var(--sun); color: var(--blue-900); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
+html { scrollbar-color: var(--blue-100) transparent; }
+
+.container { max-width: var(--container); margin: 0 auto; padding-inline: var(--gutter); }
+.container-wide { max-width: 1392px; margin: 0 auto; padding-inline: clamp(10px, 1.7vw, 24px); }
+.section { padding-block: var(--section); }
+.lead { font-size: var(--text-lg); line-height: 1.6; color: var(--ink-700); }
+.muted { color: var(--ink-500); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 16px; top: -60px; background: var(--blue-900); color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 100; }
+.skip-link:focus { top: 12px; color: #fff; }
+
+/* Появление при прокрутке: работает только если JS добавил .js — без JS всё видно */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; }
+}
+
+@media print { .js .reveal { opacity: 1 !important; transform: none !important; } .topbar, .header, dialog { display: none !important; } }
