@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/css/components.css">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../assets/css/source-pages.css">
+<link rel="stylesheet" href="../assets/css/page-apis.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -33,9 +34,9 @@
 <a href="../pages/departments.html">Отделения</a>
 <a href="../pages/doctors.html">Врачи</a>
 <a href="../pages/patients.html">Пациентам</a>
-<a href="../pages/about.html">О центре</a>
+<a href="../pages/about.html" aria-current="page">О центре</a>
 <a href="../pages/news.html">Новости</a>
-<a href="../pages/contacts.html" aria-current="page">Контакты</a>
+<a href="../pages/contacts.html">Контакты</a>
     </nav>
     <button type="button" class="btn btn-sun" data-open="appt">Записаться на приём</button>
     <div class="header-actions">
@@ -44,7 +45,7 @@
     </div>
   </div>
 </header>
-<main id="main"><section class="container-wide page-hero"><div class="panel-blue source-hero"><nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span>/</span><a href="../pages/site-map.html">Все разделы</a></nav><h1>Ищем детских врачей и медсестёр</h1><p class="lead">Присоединяйтесь к ответственной и профессиональной команде, которая заботится о здоровье детей.</p></div></section><section class="section"><div class="container source-layout"><div class="source-copy"><div class="source-block"><h2>Примените свой опыт в нашем центре</h2><p>Актуальные вакансии центра, требования к должностям и контактные данные для отклика.</p></div><div class="source-block"><h2>Свяжитесь с нами</h2><p>Отправьте резюме и краткую информацию о себе по электронной почте. Наши специалисты свяжутся с вами.</p></div></div><aside class="source-aside"><h2>Разделы центра</h2><a href="../pages/about.html">О центре</a><a href="../pages/departments.html">Отделения</a><a href="../pages/doctors.html">Врачи</a><a href="../pages/patients.html">Пациентам</a><a href="../pages/science.html">Наука</a><a href="../pages/education.html">Образование</a><a href="../pages/documents.html">Документы</a><a href="../pages/news.html">Новости</a><a href="../pages/contacts.html">Контакты</a><a href="site-map.html">Все страницы →</a></aside></div></section></main>
+<main id="main"><section class="container-wide page-hero"><div class="panel-blue source-hero"><nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span>/</span><a href="../pages/site-map.html">Все разделы</a></nav><h1>Ищем детских врачей и медсестёр</h1><p class="lead">Присоединяйтесь к ответственной и профессиональной команде, которая заботится о здоровье детей.</p></div></section><section class="section"><div class="container"><div data-page-api="vacancies"><div class="api-toolbar"><label><span class="visually-hidden">Поиск вакансии</span><input type="search" placeholder="Поиск вакансии" aria-label="Поиск вакансии"></label><button type="button" class="btn btn-line" data-api-retry>Обновить</button></div><p class="api-status" data-api-status role="status" aria-live="polite"></p><p class="api-note" data-api-note></p><div data-api-content></div></div></div></section></main>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -84,5 +85,7 @@
 
 <script src="../data/mock.js"></script>
 <script src="../assets/js/app.js"></script>
+<script src="../data/pages-api.js"></script>
+<script src="../assets/js/page-apis.js"></script>
 </body>
 </html>

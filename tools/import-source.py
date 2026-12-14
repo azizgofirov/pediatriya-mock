@@ -146,3 +146,9 @@ for file in [ROOT/'index.html',*(ROOT/'pages').glob('*.html')]:
  if 'site-map.html' not in text:text=text.replace('</footer>','<div class="container" style="padding-bottom:24px"><a href="'+prefix+'pages/site-map.html">Все разделы центра</a></div></footer>')
  file.write_text(text)
 print(f'Built {len(routes)} Russian static routes; imported 22 department pages and source fonts.')
+
+# Reapply dynamic page enhancements after a source refresh.
+if (ROOT/"data/news.js").exists():
+ subprocess.run([sys.executable,str(ROOT/"tools/build-news.py")],check=True)
+elif (ROOT/"data/pages-api.js").exists():
+ subprocess.run([sys.executable,str(ROOT/"tools/connect-page-apis.py")],check=True)

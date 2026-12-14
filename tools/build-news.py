@@ -44,3 +44,7 @@ if first>=0:
 text=re.sub(r'<button type="button" class="link-arrow"[^>]*data-toast="Раздел новостей[^>]*>([\s\S]*?)</button>',r'<a class="link-arrow" href="pages/news.html">\1</a>',text)
 p.write_text('\n'.join(line.rstrip() for line in scripts(text,'').splitlines())+'\n')
 print('Built news listing, article detail and homepage feed.')
+
+# Apply page API enhancements and header states after generating article routes.
+import subprocess, sys
+subprocess.run([sys.executable,str(ROOT/"tools/connect-page-apis.py")],check=True)
