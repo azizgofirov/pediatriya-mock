@@ -26,6 +26,11 @@ for path in files:
  text=path.read_text();active=section(path)
  def nav(match):
   content=re.sub(r'\saria-current="page"','',match[0])
+  about=re.search(r'<a\b[^>]*>О центре</a>',content)
+  if about:
+   content=content[:about.start()]+content[about.end():]
+   content=re.sub(r'(<a\b[^>]*>Главная</a>)',lambda m:m[1]+'\n'+about[0],content,count=1)
+
   def mark(link):
    return link[0].replace('>', ' aria-current="page">',1) if active and link[1].split('/')[-1].split('#')[0]==active else link[0]
   return re.sub(r'<a\b[^>]*href="([^"]+)"[^>]*>',mark,content)
