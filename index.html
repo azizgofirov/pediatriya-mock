@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/news.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -175,12 +176,12 @@
 <section class="container" id="news" style="padding-bottom:var(--section)">
   <div class="sec-head reveal">
     <h2>Новости центра</h2>
-    <button type="button" class="link-arrow" style="background:none;border:0;color:var(--blue);cursor:pointer;padding:0" data-toast="Раздел новостей будет свёрстан на следующем этапе">Все новости <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <a class="link-arrow" href="pages/news.html">Все новости <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="news">
-    <button type="button" class="news-card reveal" style="text-align:left;padding:0;font:inherit;cursor:pointer" data-toast="Страница новости будет свёрстана на следующем этапе"><img src="assets/img/laboratory.jpg" alt="" loading="lazy"><span class="body"><b>Обновляются услуги приёма и диагностики</b><span class="muted">Маршруты пациента, порядок записи и услуги центра будут регулярно обновляться.</span><span class="chip chip-warm">Объявление</span></span></button>
-    <button type="button" class="news-card reveal" style="text-align:left;padding:0;font:inherit;cursor:pointer" data-toast="Страница новости будет свёрстана на следующем этапе"><img src="assets/img/radiology.jpg" alt="" loading="lazy"><span class="body"><b>Научно-практические конференции</b><span class="muted">Новые исследования в педиатрии и обмен практическим опытом.</span><span class="chip chip-blue">Наука</span></span></button>
-    <button type="button" class="news-card reveal" style="text-align:left;padding:0;font:inherit;cursor:pointer" data-toast="Страница новости будет свёрстана на следующем этапе"><img src="assets/img/mother.jpg" alt="" loading="lazy"><span class="body"><b>Памятки по приёму</b><span class="muted">Рекомендации по анализам, документам и подготовке к консультации.</span><span class="chip chip-peach">Пациентам</span></span></button>
+  <div class="news" data-home-news>
+
+
+
   </div>
 </section>
 
@@ -243,5 +244,7 @@
 
 <script src="data/mock.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="data/news.js"></script>
+<script src="assets/js/news.js"></script>
 </body>
 </html>

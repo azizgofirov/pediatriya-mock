@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../assets/css/components.css">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../assets/css/source-pages.css">
+<link rel="stylesheet" href="../assets/css/news.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -44,7 +45,23 @@
     </div>
   </div>
 </header>
-<main id="main"><section class="container-wide page-hero"><div class="panel-blue source-hero"><nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span>/</span><a href="../pages/site-map.html">Все разделы</a></nav><h1>Новости</h1></div></section><section class="section"><div class="container source-layout"><div class="source-copy"><p>Новости в исходном проекте загружаются с сервера. В демонстрационном макете лента не подключена.</p><img class="source-image" src="../assets/source/images/logo-sm.png" alt="Новости" loading="lazy"></div><aside class="source-aside"><h2>Разделы центра</h2><a href="../pages/about.html">О центре</a><a href="../pages/departments.html">Отделения</a><a href="../pages/doctors.html">Врачи</a><a href="../pages/patients.html">Пациентам</a><a href="../pages/science.html">Наука</a><a href="../pages/education.html">Образование</a><a href="../pages/documents.html">Документы</a><a href="../pages/news.html">Новости</a><a href="../pages/contacts.html">Контакты</a><a href="site-map.html">Все страницы →</a></aside></div></section></main>
+<main id="main"><section class="container-wide page-hero short news-hero" style="padding-top:8px">
+  <div class="panel-blue">
+    <svg class="sparkle" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="left:56%;top:48px;"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" fill="#FCBD2D"/></svg>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <nav class="crumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Новости</span></nav>
+        <h1>Новости центра</h1>
+        <p class="lead">События центра, объявления, тендеры и медицинский туризм. Следите за последними новостями и важной информацией.</p>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" style="height:150px">
+      <defs><linearGradient id="news-wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FCBD2D"/><stop offset=".6" stop-color="#F58220"/><stop offset="1" stop-color="#EF6C25"/></linearGradient></defs>
+      <path d="M0 120 C 260 40, 520 40, 720 110 S 1180 190, 1440 70 L1440 200 L0 200 Z" fill="url(#news-wave)"/>
+      <path d="M0 160 C 300 90, 560 110, 760 150 S 1200 200, 1440 130 L1440 200 L0 200 Z" fill="#fff"/>
+    </svg>
+  </div>
+</section><section class="section container news-list-section"><div data-news-list><div class="news-filters" role="group" aria-label="Категории новостей"><button type="button" class="btn btn-line" data-news-category="1000" aria-pressed="true">Новости</button><button type="button" class="btn btn-line" data-news-category="1001" aria-pressed="false">Тендеры</button><button type="button" class="btn btn-line" data-news-category="1002" aria-pressed="false">Медицинский туризм</button><button type="button" class="btn btn-line" data-news-category="1003" aria-pressed="false">Объявления</button></div><p class="news-api-status" data-news-status role="status" aria-live="polite"></p><div class="news-api-grid" data-news-items></div><nav class="news-pagination" data-news-pagination aria-label="Страницы новостей"></nav></div></section></main>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -84,5 +101,7 @@
 
 <script src="../data/mock.js"></script>
 <script src="../assets/js/app.js"></script>
+<script src="../data/news.js"></script>
+<script src="../assets/js/news.js"></script>
 </body>
 </html>

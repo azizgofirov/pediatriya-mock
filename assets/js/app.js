@@ -69,17 +69,72 @@
       $$('.langs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       if (b.dataset.lang !== 'ru') toast(b.dataset.lang === 'uz' ? 'Oʻzbekcha versiya dizayn tasdiqlangandan keyin ulanadi' : 'English version will be connected after design approval');
     }));
-    const a11y = $('.a11y-btn');
-    try { if (localStorage.getItem('a11y') === '1') document.documentElement.classList.add('a11y'); } catch (e) { /* хранилище недоступно */ }
-    if (a11y) {
-      a11y.setAttribute('aria-pressed', String(document.documentElement.classList.contains('a11y')));
-      a11y.addEventListener('click', () => {
-        const on = document.documentElement.classList.toggle('a11y');
-        a11y.setAttribute('aria-pressed', String(on));
-        try { localStorage.setItem('a11y', on ? '1' : '0'); } catch (e) { /* без сохранения */ }
-        toast(on ? 'Включена версия для слабовидящих: крупный шрифт и выше контраст' : 'Обычная версия сайта');
-      });
+    initAccessibility();
+  }
+
+  /* Accessibility settings mirror the Russian Nuxt project. */
+  function initAccessibility() {
+    const button = $('.a11y-btn');
+    if (!button) return;
+    const root = document.documentElement;
+    const key = 'pediatriya-accessibility';
+    const defaults = { enabled: false, size: 'normal', theme: 'whiteBlack', images: 'show' };
+    let settings = { ...defaults };
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || 'null');
+      if (saved && typeof saved === 'object') {
+        settings.enabled = saved.enabled === true;
+        if (['normal', 'large', 'xlarge'].includes(saved.size)) settings.size = saved.size;
+        if (['whiteBlack', 'blackWhite', 'blackYellow', 'blueLight'].includes(saved.theme)) settings.theme = saved.theme;
+        if (['show', 'hide'].includes(saved.images)) settings.images = saved.images;
+      }
+      localStorage.removeItem('a11y');
+    } catch (e) { /* Settings work even when storage is unavailable. */ }
+    root.classList.remove('a11y');
+    const panel = document.createElement('section');
+    panel.id = 'accessibility-panel';
+    panel.className = 'a11y-panel';
+    panel.hidden = true;
+    panel.setAttribute('aria-label', 'Панель версии для слабовидящих');
+    const options = (field, label, items) => `<div class="a11y-group"><span>${label}</span><div class="a11y-opts" role="group" aria-label="${label}">${items.map(([value, text, name], i) => `<button type="button" data-a11y-field="${field}" data-a11y-value="${value}" aria-label="${name || text}" aria-pressed="false"${field === 'size' ? ` style="font-size:${16 + i * 3}px"` : ''}>${text}</button>`).join('')}</div></div>`;
+    panel.innerHTML = `<div class="container a11y-panel-row">${options('size', 'Размер шрифта', [['normal', 'A', 'Обычный размер текста'], ['large', 'A', 'Крупный размер текста'], ['xlarge', 'A', 'Очень крупный размер текста']])}${options('theme', 'Цветовая схема', [['whiteBlack', 'Ч/Б', 'Чёрный на белом'], ['blackWhite', 'Б/Ч', 'Белый на чёрном'], ['blackYellow', 'Ж/Ч', 'Жёлтый на чёрном'], ['blueLight', 'С/Г', 'Синий на голубом']])}${options('images', 'Изображения', [['show', 'Показать'], ['hide', 'Скрыть']])}<button type="button" class="btn btn-line" data-a11y-reset>Обычная версия</button><button type="button" class="a11y-close" data-a11y-close aria-label="Закрыть панель">×</button></div>`;
+    const topbar = $('.topbar');
+    (topbar || button).insertAdjacentElement('afterend', panel);
+    button.removeAttribute('aria-pressed');
+    button.setAttribute('aria-controls', panel.id);
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Версия для слабовидящих');
+    function setOpen(open) {
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
     }
+    function apply() {
+      root.classList.toggle('a11y-on', settings.enabled);
+      for (const size of ['large', 'xlarge']) root.classList.toggle('a11y-size-' + size, settings.enabled && settings.size === size);
+      root.classList.toggle('a11y-no-images', settings.enabled && settings.images === 'hide');
+      if (settings.enabled) root.dataset.a11yTheme = { whiteBlack: 'wb', blackWhite: 'bw', blackYellow: 'by', blueLight: 'bl' }[settings.theme];
+      else delete root.dataset.a11yTheme;
+      $$('[data-a11y-field]', panel).forEach(b => b.setAttribute('aria-pressed', String(settings.enabled && settings[b.dataset.a11yField] === b.dataset.a11yValue)));
+    }
+    button.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('click', e => {
+      const option = e.target.closest('[data-a11y-field]');
+      if (option) {
+        settings[option.dataset.a11yField] = option.dataset.a11yValue;
+        settings.enabled = true;
+        apply();
+        try { localStorage.setItem(key, JSON.stringify(settings)); } catch (e) { /* No storage. */ }
+      }
+      if (e.target.closest('[data-a11y-reset]')) {
+        settings = { ...defaults }; apply(); setOpen(false); button.focus();
+        try { localStorage.removeItem(key); } catch (e) { /* No storage. */ }
+      }
+      if (e.target.closest('[data-a11y-close]')) { setOpen(false); button.focus(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !panel.hidden) { setOpen(false); button.focus(); }
+    });
+    apply();
   }
 
   /* ---------- Модалка записи ---------- */
@@ -197,7 +252,7 @@
       const cover = d.img ? `<img src="${IMG + d.img}" alt="" loading="lazy">` : `<span style="color:${t[2]}">${svg(d.icon)}</span>`;
       return `<a class="dep-card reveal" id="${d.slug}" href="${d.href ? ROOT + 'pages/' + d.href : '#' + d.slug}" data-slug="${d.slug}" data-age="${d.age.join(' ')}" data-q="${esc((d.title + ' ' + d.text).toLowerCase())}">
         <span class="cover" style="background:${t[1]}">${cover}</span>
-        <span class="body"><b>${esc(d.title)}</b><p>${esc(d.text)}</p><span class="age">${d.age.map(a => AGE[a]).join(' · ')}</span></span></a>`;
+        <span class="body"><b>${esc(d.title)}</b><p>${esc(d.text)}</p><span class="dep-more">Подробнее… <span aria-hidden="true">→</span></span></span></a>`;
     }).join('');
     $$('.dep-card', grid).forEach(card => {
       if (!card.getAttribute('href').startsWith('#')) return;

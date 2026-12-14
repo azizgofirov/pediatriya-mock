@@ -38,6 +38,8 @@
   --h1: clamp(2rem, 4.2vw, 3.5rem);
   --h2: clamp(1.5rem, 2.8vw, 2.25rem);
   --h3: 1.125rem;
+  --page-title: clamp(1.875rem, 3.5vw, 2.75rem);
+  --page-lead: clamp(1.125rem, 1.5vw, 1.1875rem);
 
   /* Отступы */
   --space-2: 8px;
