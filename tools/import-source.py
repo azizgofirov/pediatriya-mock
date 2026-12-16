@@ -147,6 +147,9 @@ for file in [ROOT/'index.html',*(ROOT/'pages').glob('*.html')]:
  file.write_text(text)
 print(f'Built {len(routes)} Russian static routes; imported 22 department pages and source fonts.')
 
+# Retain the new consultative department design and supplied content.
+subprocess.run([sys.executable,str(ROOT/"tools/build-consultative.py")],check=True)
+
 # Reapply dynamic page enhancements after a source refresh.
 if (ROOT/"data/news.js").exists():
  subprocess.run([sys.executable,str(ROOT/"tools/build-news.py")],check=True)

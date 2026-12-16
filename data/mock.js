@@ -1,4 +1,4 @@
-/* Русские данные из new-pediatriya. */
+/* Русские данные из new-pediatriya с обновлениями заказчика. */
 window.MOCK = {
   "departments": [
     {
@@ -95,12 +95,13 @@ window.MOCK = {
     {
       "slug": "consultative",
       "icon": "consultative",
-      "title": "Консультативная поликлиника и приёмный покой",
-      "text": "Амбулаторная консультативно-диагностическая помощь детям разного возраста.",
+      "title": "Консультативно-диагностическая поликлиника и приёмное отделение",
+      "text": "Специализированные консультации, современная диагностика и согласованное наблюдение детей.",
       "age": [
         "all"
       ],
-      "href": "directions--consultative.html"
+      "href": "directions--consultative.html",
+      "img": "consultative/reception.jpg"
     },
     {
       "slug": "neonatal-care",
@@ -395,14 +396,14 @@ window.MOCK = {
     {
       "id": "consultative-narxojayeva",
       "name": "Нарходжаева Умида Файзуллаевна",
-      "role": "Врач консультативной поликлиники",
-      "meta": "Врач первой категории",
+      "role": "Заведующая поликлиникой",
+      "meta": "Врач высшей квалификационной категории",
       "category": "pediatrics",
       "direction": "consultative",
-      "img": "../source/images/doctors/general-pediatrics-2.jpg",
+      "img": "consultative/umida-narkhodjaeva.png",
       "grp": "ped",
-      "dep": "Консультативная поликлиника и приёмный покой",
-      "q": "Врач первой категории"
+      "dep": "Консультативно-диагностическая поликлиника",
+      "q": "Врач высшей квалификационной категории"
     },
     {
       "id": "neonatal-care-abduraxmanova",
